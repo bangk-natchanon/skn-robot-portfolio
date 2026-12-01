@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKN-ROBOT Portfolio & Certificate Archive</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f3d68;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --wait-bg: #fef9c3;
+      --wait-text: #854d0e;
+      --rej-bg: #fee2e2;
+      --rej-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 24px 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-row input,
+    .filter-row select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill-board { background: var(--accent-soft); color: var(--primary); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-wait { background: var(--wait-bg); color: var(--wait-text); }
+    .pill-rej { background: var(--rej-bg); color: var(--rej-text); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 80px; resize: vertical; }
+
+    .rule-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: #0a2c4c; }
+
+    .status-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+
+    .locked-note {
+      font-size: 0.84rem;
+      color: var(--rej-text);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .hidden { display: none; }
+
+    a.doc-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    a.doc-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>SKN-ROBOT Portfolio & Certificate Archive</h1>
+      <p>คลังผลงาน การแข่งขัน เกียรติบัตร และองค์ความรู้รุ่นพี่สู่รุ่นน้อง</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="nav-tabs">
+      <button type="button" class="nav-btn active" id="nav-showcase" onclick="switchView('showcase')">
+        1. คลังผลงานและเกียรติบัตร (อนุมัติแล้ว)
+      </button>
+      <button type="button" class="nav-btn" id="nav-submit" onclick="switchView('submit')">
+        2. แจ้งส่งผลงาน / เกียรติบัตรใหม่
+      </button>
+      <button type="button" class="nav-btn" id="nav-queue" onclick="switchView('queue')">
+        3. รายการรอตรวจ / สถานะการส่ง
+      </button>
+    </div>
+
+    <!-- ส่วนที่ 1: คลังผลงานและเกียรติบัตรที่อนุมัติแล้ว -->
+    <section class="card" id="view-showcase">
+      <h2>คลังผลงานและเกียรติบัตรที่เผยแพร่แล้ว</h2>
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="ค้นหารายการแข่ง / ชื่อผลงาน / รุ่นพี่-รุ่นน้อง..." oninput="renderShowcase()" />
+        <select id="filterBoard" onchange="renderShowcase()">
+          <option value="ALL">ทุกบอร์ด</option>
+          <option value="IPST-WiFi">IPST-WiFi</option>
+          <option value="POP-32">POP-32</option>
+          <option value="POP-7">POP-7</option>
+          <option value="KidBright32iP">KidBright32iP</option>
+          <option value="AX-WiFi">AX-WiFi</option>
+          <option value="Micro:bit">Micro:bit</option>
+          <option value="Arduino Nano">Arduino Nano</option>
+          <option value="BEAM">BEAM</option>
+          <option value="Sypher Core (POP-X2)">Sypher Core (POP-X2)</option>
+        </select>
+        <select id="filterCategory" onchange="renderShowcase()">
+          <option value="ALL">ทุกหมวดหมู่</option>
+          <option value="การแข่งขันหุ่นยนต์">การแข่งขันหุ่นยนต์</option>
+          <option value="เกียรติบัตร / อบรม">เกียรติบัตร / อบรม</option>
+          <option value="นวัตกรรม / โครงงาน">นวัตกรรม / โครงงาน</option>
+        </select>
+      </div>
+
+      <div class="portfolio-grid" id="showcaseGrid"></div>
+    </section>
+
+    <!-- ส่วนที่ 2: แบบฟอร์มแจ้งส่งผลงาน/เกียรติบัตรใหม่ -->
+    <section class="card hidden" id="view-submit">
+      <h2>แจ้งส่งข้อมูลผลงานหรือเกียรติบัตรเพื่อขออนุมัติขึ้นเว็บ</h2>
+      <div class="rule-box">
+        <strong>กติกาการส่งข้อมูล:</strong><br>
+        • ทุกคนสามารถส่งข้อมูลเข้ามาได้ แต่รายการจะยังไม่ขึ้นหน้าคลังหลักจนกว่าแอดมินจะอนุมัติ<br>
+        • หากรายการถูกปฏิเสธ ระบบจะ<strong>ทำลายข้อมูลทิ้งภายใน 7 วันโดยอัตโนมัติ</strong> และ<strong>ไม่สามารถแก้ไขรายการเดิมที่ถูกปฏิเสธได้</strong> หากต้องการส่งใหม่ให้กรอกส่งเป็นรายการใหม่
+      </div>
+
+      <form id="portfolioForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="entryTitle">ชื่อผลงาน / รายการแข่งขัน / โครงการ</label>
+            <input type="text" id="entryTitle" placeholder="เช่น การแข่งขันหุ่นยนต์เดินตามเส้นระดับเขต" required />
+          </div>
+          <div class="form-group">
+            <label for="entryCategory">หมวดหมู่</label>
+            <select id="entryCategory">
+              <option value="การแข่งขันหุ่นยนต์">การแข่งขันหุ่นยนต์</option>
+              <option value="เกียรติบัตร / อบรม">เกียรติบัตร / อบรม</option>
+              <option value="นวัตกรรม / โครงงาน">นวัตกรรม / โครงงาน</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="entryBoard">บอร์ดควบคุมที่ใช้</label>
+            <select id="entryBoard">
+              <option value="IPST-WiFi">IPST-WiFi</option>
+              <option value="POP-32">POP-32</option>
+              <option value="POP-7">POP-7</option>
+              <option value="KidBright32iP">KidBright32iP</option>
+              <option value="AX-WiFi">AX-WiFi</option>
+              <option value="Micro:bit">Micro:bit</option>
+              <option value="Arduino Nano">Arduino Nano</option>
+              <option value="BEAM">BEAM</option>
+              <option value="Sypher Core (POP-X2)">Sypher Core (POP-X2)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="entryAward">รางวัล / ผลลัพธ์ที่ได้รับ</label>
+            <input type="text" id="entryAward" placeholder="เช่น รางวัลชนะเลิศ / ผ่านเกณฑ์ / ได้รับเกียรติบัตร" required />
+          </div>
+          <div class="form-group">
+            <label for="mentorName">รุ่นพี่ผู้ถ่ายทอด / พี่เลี้ยง (ถ้ามี)</label>
+            <input type="text" id="mentorName" placeholder="เช่น รุ่นพี่ ม.5-ม.6 ทีม SKN-ROBOT" />
+          </div>
+          <div class="form-group">
+            <label for="memberNames">รายชื่อสมาชิก / ผู้ลงแข่ง</label>
+            <input type="text" id="memberNames" placeholder="ระบุชื่อสมาชิกหรือชื่อทีม" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="docLink">ลิงก์เกียรติบัตร / รูปภาพ / โฟลเดอร์หลักฐาน</label>
+            <input type="url" id="docLink" placeholder="https://drive.google.com/..." />
+          </div>
+          <div class="form-group">
+            <label for="docFile">หรืออัปโหลดไฟล์รูปเกียรติบัตร / ภาพผลงาน</label>
+            <input type="file" id="docFile" accept="image/*,.pdf" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="entryNote">สรุปประสบการณ์หรือจุดที่ถ่ายทอดให้น้องต่อได้</label>
+          <textarea id="entryNote" placeholder="เล่าสั้นๆ ว่าสนามเป็นอย่างไร จูนค่าเซนเซอร์ตรงไหน หรือมีข้อควรระวังอะไรสำหรับรุ่นน้อง"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">ส่งข้อมูลรอแอดมินอนุมัติ</button>
+      </form>
+    </section>
+
+    <!-- ส่วนที่ 3: รายการรอตรวจ / สถานะและกติกาล็อกรายการที่ถูกปฏิเสธ -->
+    <section class="card hidden" id="view-queue">
+      <h2>รายการที่ส่งเข้ามาและสถานะการอนุมัติ</h2>
+      <p style="color:var(--muted); margin-top:0;">
+        รายการสถานะ <strong>รอแอดมินอนุมัติ</strong> จะขึ้นหน้าคลังหลักเมื่อได้รับการอนุมัติ ส่วนรายการที่ <strong>ถูกปฏิเสธ</strong> จะถูกลบภายใน 7 วันและแก้ไขไม่ได้ (หากต้องการส่งใหม่ให้ไปที่แท็บ "แจ้งส่งผลงาน / เกียรติบัตรใหม่")
+      </p>
+      <div id="queueList"></div>
+    </section>
+  </main>
+
+  <script>
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const STORAGE_KEY = "skn_robot_entries_v1";
+
+    const DEFAULT_ENTRIES = [
+      {
+        id: "SKN-101",
+        title: "ภารกิจหุ่นยนต์เดินตามเส้น (รุ่นบอร์ดหลัก IPST-WiFi)",
+        category: "การแข่งขันหุ่นยนต์",
+        board: "IPST-WiFi",
+        award: "ผ่านเกณฑ์วิ่งจบ 1 รอบสนาม & ผลงานเด่น",
+        mentor: "พี่เลี้ยงชุมนุม SKN-ROBOT",
+        members: "ทีม SKN-01",
+        docUrl: "",
+        fileName: "cert-ipst-demo.jpg",
+        note: "เน้นการวางตำแหน่งเซนเซอร์และปรับจูนค่าเกณฑ์พื้นขาว-ดำให้เสถียรบนสนามจริง",
+        status: "approved",
+        createdAt: Date.now() - 10 * DAY_MS,
+        rejectedAt: null
+      },
+      {
+        id: "SKN-102",
+        title: "การพัฒนาและทดสอบต้นแบบ Sypher Core (ต่อยอดจาก POP-X2)",
+        category: "นวัตกรรม / โครงงาน",
+        board: "Sypher Core (POP-X2)",
+        award: "งานวิจัยและพัฒนา (R&D) ในห้องหุ่นยนต์",
+        mentor: "ครูที่ปรึกษา & รุ่นพี่ R&D",
+        members: "ทีมพัฒนาฮาร์ดแวร์ SKN-ROBOT",
+        docUrl: "",
+        fileName: "sypher-core-note.jpg",
+        note: "บันทึกการเปรียบเทียบพิน การต่อใช้งาน และการทดลองขับเคลื่อนเพื่อขยายสู่การใช้งานจริง",
+        status: "approved",
+        createdAt: Date.now() - 5 * DAY_MS,
+        rejectedAt: null
+      }
+    ];
+
+    function loadEntries() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ENTRIES));
+        return purgeExpired([...DEFAULT_ENTRIES]);
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        return purgeExpired(Array.isArray(parsed) ? parsed : [...DEFAULT_ENTRIES]);
+      } catch {
+        return purgeExpired([...DEFAULT_ENTRIES]);
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    // ลบข้อมูลที่ถูกปฏิเสธ (rejected) อัตโนมัติเมื่อพ้น 7 วัน
+    function purgeExpired(list) {
+      const now = Date.now();
+      const kept = list.filter(item => {
+        if (item.status === "rejected" && item.rejectedAt) {
+          return (now - item.rejectedAt) < (7 * DAY_MS);
+        }
+        return true;
+      });
+      if (kept.length !== list.length) {
+        saveEntries(kept);
+      }
+      return kept;
+    }
+
+    let entries = loadEntries();
+
+    function switchView(viewName) {
+      ["showcase", "submit", "queue"].forEach(v => {
+        document.getElementById("nav-" + v).classList.toggle("active", v === viewName);
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      entries = loadEntries();
+      if (viewName === "showcase") renderShowcase();
+      if (viewName === "queue") renderQueue();
+    }
+
+    function renderShowcase() {
+      entries = loadEntries();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const boardFilter = document.getElementById("filterBoard").value;
+      const catFilter = document.getElementById("filterCategory").value;
+
+      const approved = entries.filter(item => {
+        if (item.status !== "approved") return false;
+        if (boardFilter !== "ALL" && item.board !== boardFilter) return false;
+        if (catFilter !== "ALL" && item.category !== catFilter) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.award} ${item.mentor} ${item.members} ${item.board} ${item.note}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const grid = document.getElementById("showcaseGrid");
+      if (approved.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted);">ไม่พบรายการที่อนุมัติตามเงื่อนไขที่เลือกครับ</p>`;
+        return;
+      }
+
+      grid.innerHTML = approved.map(item => `
+        <article class="item-card">
+          <div>
+            <span class="pill pill-board">${escapeHtml(item.board)}</span>
+            <span class="pill pill-ok">อนุมัติแล้ว</span>
+            <h3 class="item-title">${escapeHtml(item.title)}</h3>
+            <div class="meta"><strong>หมวด:</strong> ${escapeHtml(item.category)} | <strong>รางวัล/ผล:</strong> ${escapeHtml(item.award)}</div>
+            <div class="meta"><strong>ผู้ลงแข่ง/สมาชิก:</strong> ${escapeHtml(item.members)}</div>
+            <div class="meta"><strong>รุ่นพี่ผู้ถ่ายทอด:</strong> ${escapeHtml(item.mentor || "-")}</div>
+            <p style="margin:8px 0 0; font-size:0.9rem;">${escapeHtml(item.note || "")}</p>
+          </div>
+          <div>
+            ${item.docUrl ? `<a class="doc-link" href="${escapeAttr(item.docUrl)}" target="_blank" rel="noopener">เปิดลิงก์หลักฐาน / เกียรติบัตร</a>` : ""}
+            ${item.fileName ? `<div class="meta" style="margin-top:4px;">ไฟล์แนบ: ${escapeHtml(item.fileName)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderQueue() {
+      entries = loadEntries();
+      const queueEl = document.getElementById("queueList");
+      if (entries.length === 0) {
+        queueEl.innerHTML = `<p style="color:var(--muted);">ยังไม่มีรายการส่งข้อมูลในระบบ</p>`;
+        return;
+      }
+
+      queueEl.innerHTML = entries.slice().reverse().map(item => {
+        let badge = `<span class="pill pill-wait">รอแอดมินอนุมัติ</span>`;
+        let extra = "";
+
+        if (item.status === "approved") {
+          badge = `<span class="pill pill-ok">อนุมัติแล้ว (ขึ้นหน้าคลังหลัก)</span>`;
+        } else if (item.status === "rejected") {
+          badge = `<span class="pill pill-rej">ไม่อนุมัติ / ปฏิเสธ</span>`;
+          const elapsedDays = item.rejectedAt ? Math.floor((Date.now() - item.rejectedAt) / DAY_MS) : 0;
+          const remainDays = Math.max(0, 7 - elapsedDays);
+          extra = `
+            <div class="locked-note">
+              รายการนี้ถูกปฏิเสธและถูกล็อกไม่ให้แก้ไข (จะถูกลบอัตโนมัติภายใน ${remainDays} วัน) — หากต้องการส่งใหม่ให้สร้างรายการส่งใหม่
+            </div>
+          `;
+        }
+
+        return `
+          <div class="status-row">
+            <div>
+              ${badge}
+              <span class="pill pill-board">${escapeHtml(item.board)}</span>
+              <strong>${escapeHtml(item.title)}</strong>
+            </div>
+            <div class="meta" style="margin-top:6px;">
+              สมาชิก: ${escapeHtml(item.members)} | รางวัล/ผล: ${escapeHtml(item.award)}
+            </div>
+            ${extra}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("portfolioForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      entries = loadEntries();
+
+      const fileInput = document.getElementById("docFile");
+      const fileName = fileInput.files[0] ? fileInput.files[0].name : "";
+
+      // สร้างเป็นรายการใหม่เสมอ (pending) ไม่แตะต้องรายการเก่าที่ถูกปฏิเสธ
+      const newItem = {
+        id: "SKN-" + Date.now().toString().slice(-5),
+        title: document.getElementById("entryTitle").value.trim(),
+        category: document.getElementById("entryCategory").value,
+        board: document.getElementById("entryBoard").value,
+        award: document.getElementById("entryAward").value.trim(),
+        mentor: document.getElementById("mentorName").value.trim(),
+        members: document.getElementById("memberNames").value.trim(),
+        docUrl: document.getElementById("docLink").value.trim(),
+        fileName: fileName,
+        note: document.getElementById("entryNote").value.trim(),
+        status: "pending",
+        createdAt: Date.now(),
+        rejectedAt: null
+      };
+
+      entries.push(newItem);
+      saveEntries(entries);
+      this.reset();
+      alert("บันทึกคำขอส่งข้อมูลเรียบร้อยแล้วครับ สถานะเป็น 'รอแอดมินอนุมัติ' และจะขึ้นหน้าคลังหลักเมื่อแอดมินอนุมัติ");
+      switchView("queue");
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, """);
+    }
+
+    renderShowcase();
+  </script>
+</body>
+</html>
