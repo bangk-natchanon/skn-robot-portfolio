@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console | SKN-ROBOT Portfolio</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f3d68;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-btn: #15803d;
+      --wait-bg: #fef9c3;
+      --wait-text: #854d0e;
+      --rej-bg: #fee2e2;
+      --rej-text: #991b1b;
+      --rej-btn: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b2545, var(--primary));
+      color: #fff;
+      padding: 24px 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-block;
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .f-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .f-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .entry-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .pill-board { background: var(--accent-soft); color: var(--primary); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-wait { background: var(--wait-bg); color: var(--wait-text); }
+    .pill-rej { background: var(--rej-bg); color: var(--rej-text); }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+    }
+
+    .btn-approve { background: var(--ok-btn); color: #fff; }
+    .btn-approve:hover { opacity: 0.92; }
+
+    .btn-reject { background: var(--rej-btn); color: #fff; }
+    .btn-reject:hover { opacity: 0.92; }
+
+    .btn-sim { background: #e2e8f0; color: var(--text); }
+    .btn-sim:hover { background: #cbd5e1; }
+
+    .btn-purge { background: #7f1d1d; color: #fff; }
+    .btn-purge:hover { opacity: 0.92; }
+
+    .locked-alert {
+      margin-top: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--rej-text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    a.doc-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    a.doc-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>SKN-ROBOT Admin Console</h1>
+      <p>หน้าจัดการอนุมัติผลงาน/เกียรติบัตร และควบคุมการทำลายข้อมูลที่ถูกปฏิเสธภายใน 7 วัน</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-bar">
+      <a class="back-link" href="index.html">← กลับไปหน้าคลังผลงานหลัก (index.html)</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-purge" onclick="runPurgeNow()">ตรวจสอบและลบรายการปฏิเสธที่ครบ 7 วันทันที</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>คิวตรวจสอบและจัดการสถานะรายการ</h2>
+
+      <div class="filter-tabs">
+        <button type="button" class="f-btn active" id="f-all" onclick="setFilter('all')">ทั้งหมด</button>
+        <button type="button" class="f-btn" id="f-pending" onclick="setFilter('pending')">รอแอดมินอนุมัติ</button>
+        <button type="button" class="f-btn" id="f-approved" onclick="setFilter('approved')">อนุมัติแล้ว</button>
+        <button type="button" class="f-btn" id="f-rejected" onclick="setFilter('rejected')">ไม่อนุมัติ (รอทำลายใน 7 วัน)</button>
+      </div>
+
+      <div id="adminList"></div>
+    </section>
+  </main>
+
+  <script>
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const STORAGE_KEY = "skn_robot_entries_v1";
+    let currentFilter = "all";
+
+    function loadEntries() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function purgeExpired(list) {
+      const now = Date.now();
+      const kept = list.filter(item => {
+        if (item.status === "rejected" && item.rejectedAt) {
+          return (now - item.rejectedAt) < (7 * DAY_MS);
+        }
+        return true;
+      });
+      return kept;
+    }
+
+    function runPurgeNow() {
+      const before = loadEntries();
+      const after = purgeExpired(before);
+      const removedCount = before.length - after.length;
+      saveEntries(after);
+      renderAdminList();
+      alert(
+        removedCount > 0
+          ? `ทำลายข้อมูลที่ถูกปฏิเสธและพ้นกำหนด 7 วันเรียบร้อยแล้ว จำนวน ${removedCount} รายการครับ`
+          : "ยังไม่มีรายการที่ถูกปฏิเสธและพ้นกำหนด 7 วันครับ"
+      );
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      ["all", "pending", "approved", "rejected"].forEach(k => {
+        document.getElementById("f-" + k).classList.toggle("active", k === f);
+      });
+      renderAdminList();
+    }
+
+    function approveEntry(id) {
+      const list = purgeExpired(loadEntries());
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+      target.status = "approved";
+      target.rejectedAt = null;
+      saveEntries(list);
+      renderAdminList();
+    }
+
+    // ไม่อนุมัติ: เปลี่ยนสถานะเป็น rejected และเริ่มนับถอยหลัง 7 วัน (ไม่สามารถแก้ไขรายการเดิมได้)
+    function rejectEntry(id) {
+      const ok = confirm("ยืนยันไม่อนุมัติรายการนี้ใช่ไหมครับ? รายการจะถูกล็อกไม่ให้แก้ไขและจะถูกลบอัตโนมัติภายใน 7 วัน");
+      if (!ok) return;
+      const list = purgeExpired(loadEntries());
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+      target.status = "rejected";
+      target.rejectedAt = Date.now();
+      saveEntries(list);
+      renderAdminList();
+    }
+
+    // เครื่องมือช่วยทดสอบในหน้าต้นแบบ: จำลองให้เวลาล่วงเลยไป 7 วันสำหรับรายการที่ถูกปฏิเสธ
+    function simulate7DaysPassed(id) {
+      const list = loadEntries();
+      const target = list.find(x => x.id === id);
+      if (!target || target.status !== "rejected") return;
+      target.rejectedAt = Date.now() - (7 * DAY_MS + 1000);
+      saveEntries(list);
+      runPurgeNow();
+    }
+
+    function renderAdminList() {
+      let list = loadEntries();
+      const cleaned = purgeExpired(list);
+      if (cleaned.length !== list.length) {
+        saveEntries(cleaned);
+      }
+      list = cleaned;
+
+      const filtered = currentFilter === "all"
+        ? list
+        : list.filter(item => item.status === currentFilter);
+
+      const container = document.getElementById("adminList");
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);">ไม่มีรายการในหมวดสถานะนี้ครับ</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.slice().reverse().map(item => {
+        let statusBadge = `<span class="pill pill-wait">รอแอดมินอนุมัติ</span>`;
+        let lockBox = "";
+        let extraBtn = "";
+
+        if (item.status === "approved") {
+          statusBadge = `<span class="pill pill-ok">อนุมัติแล้ว</span>`;
+        } else if (item.status === "rejected") {
+          statusBadge = `<span class="pill pill-rej">ไม่อนุมัติ (ล็อกห้ามแก้ไข)</span>`;
+          const elapsedDays = item.rejectedAt ? Math.floor((Date.now() - item.rejectedAt) / DAY_MS) : 0;
+          const remainDays = Math.max(0, 7 - elapsedDays);
+          lockBox = `
+            <div class="locked-alert">
+              สถานะถูกปฏิเสธ: ล็อกการแก้ไขรายการเดิม • จะถูกลบอัตโนมัติภายใน ${remainDays} วัน (หากผู้ส่งต้องการส่งใหม่ต้องสร้างรายการส่งใหม่)
+            </div>
+          `;
+          extraBtn = `
+            <button type="button" class="btn-sim" onclick="simulate7DaysPassed('${item.id}')">
+              [ทดสอบ] จำลองครบ 7 วันแล้วลบออก
+            </button>
+          `;
+        }
+
+        return `
+          <article class="entry-card">
+            <div class="entry-head">
+              <div>
+                ${statusBadge}
+                <span class="pill pill-board">${escapeHtml(item.board)}</span>
+                <strong>${escapeHtml(item.title)}</strong> <span class="meta">(${escapeHtml(item.id)})</span>
+              </div>
+              <div class="meta">หมวด: ${escapeHtml(item.category)}</div>
+            </div>
+
+            <div class="meta">
+              <strong>สมาชิก/ผู้ลงแข่ง:</strong> ${escapeHtml(item.members)} |
+              <strong>รุ่นพี่ผู้ถ่ายทอด:</strong> ${escapeHtml(item.mentor || "-")} |
+              <strong>รางวัล/ผล:</strong> ${escapeHtml(item.award)}
+            </div>
+
+            ${item.note ? `<p style="margin:6px 0; font-size:0.9rem;">${escapeHtml(item.note)}</p>` : ""}
+
+            <div class="meta">
+              ${item.docUrl ? `<a class="doc-link" href="${escapeAttr(item.docUrl)}" target="_blank" rel="noopener">เปิดลิงก์หลักฐาน/เกียรติบัตร</a>` : ""}
+              ${item.fileName ? ` • ไฟล์แนบ: <strong>${escapeHtml(item.fileName)}</strong>` : ""}
+            </div>
+
+            ${lockBox}
+
+            <div class="actions">
+              ${item.status !== "approved" ? `<button type="button" class="btn-approve" onclick="approveEntry('${item.id}')">อนุมัติขึ้นเว็บ</button>` : ""}
+              ${item.status !== "rejected" ? `<button type="button" class="btn-reject" onclick="rejectEntry('${item.id}')">ไม่อนุมัติ (ลบใน 7 วัน)</button>` : ""}
+              ${extraBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, """);
+    }
+
+    renderAdminList();
+  </script>
+</body>
+</html>
